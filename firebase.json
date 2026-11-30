@@ -12,44 +12,146 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "rewrites": [
-      { "source": "/parkingpilotai", "destination": "/parkingpilotai/index.html" },
-      { "source": "/parkingpilotai/privacy", "destination": "/parkingpilotai/privacy.html" },
-      { "source": "/parkingpilotai/terms", "destination": "/parkingpilotai/terms.html" },
-      { "source": "/parkingpilotai/refund", "destination": "/parkingpilotai/refund.html" },
-      { "source": "/parkingpilotai/contact", "destination": "/parkingpilotai/contact.html" },
-      { "source": "/parkingpilotai/delete-account", "destination": "/parkingpilotai/delete-account.html" },
-      { "source": "/apartmentcare", "destination": "/apartmentcare/index.html" },
-      { "source": "/apartmentcare/privacy", "destination": "/apartmentcare/privacy.html" },
-      { "source": "/apartmentcare/terms", "destination": "/apartmentcare/terms.html" },
-      { "source": "/apartmentcare/refund", "destination": "/apartmentcare/refund.html" },
-      { "source": "/apartmentcare/contact", "destination": "/apartmentcare/contact.html" },
-      { "source": "/apartmentcare/delete-account", "destination": "/apartmentcare/delete-account.html" },
-      { "source": "/mytransport", "destination": "/mytransport/index.html" },
-      { "source": "/mytransport/privacy", "destination": "/mytransport/privacy.html" },
-      { "source": "/mytransport/terms", "destination": "/mytransport/terms.html" },
-      { "source": "/mytransport/refund", "destination": "/mytransport/refund.html" },
-      { "source": "/mytransport/contact", "destination": "/mytransport/contact.html" },
-      { "source": "/mytransport/delete-account", "destination": "/mytransport/delete-account.html" },
-      { "source": "/tailorbook", "destination": "/tailorbook/index.html" },
-      { "source": "/tailorbook/privacy", "destination": "/tailorbook/privacy.html" },
-      { "source": "/tailorbook/terms", "destination": "/tailorbook/terms.html" },
-      { "source": "/tailorbook/refund", "destination": "/tailorbook/refund.html" },
-      { "source": "/tailorbook/contact", "destination": "/tailorbook/contact.html" },
-      { "source": "/school-erp", "destination": "/school-erp/index.html" },
-      { "source": "/swimmer-club", "destination": "/swimmer-club/index.html" }
+      {
+        "source": "/parkingpilotai",
+        "destination": "/parkingpilotai/index.html"
+      },
+      {
+        "source": "/parkingpilotai/privacy",
+        "destination": "/parkingpilotai/privacy.html"
+      },
+      {
+        "source": "/parkingpilotai/terms",
+        "destination": "/parkingpilotai/terms.html"
+      },
+      {
+        "source": "/parkingpilotai/refund",
+        "destination": "/parkingpilotai/refund.html"
+      },
+      {
+        "source": "/parkingpilotai/contact",
+        "destination": "/parkingpilotai/contact.html"
+      },
+      {
+        "source": "/parkingpilotai/delete-account",
+        "destination": "/parkingpilotai/delete-account.html"
+      },
+      {
+        "source": "/apartmentcare",
+        "destination": "/apartmentcare/index.html"
+      },
+      {
+        "source": "/apartmentcare/privacy",
+        "destination": "/apartmentcare/privacy.html"
+      },
+      {
+        "source": "/apartmentcare/terms",
+        "destination": "/apartmentcare/terms.html"
+      },
+      {
+        "source": "/apartmentcare/refund",
+        "destination": "/apartmentcare/refund.html"
+      },
+      {
+        "source": "/apartmentcare/contact",
+        "destination": "/apartmentcare/contact.html"
+      },
+      {
+        "source": "/apartmentcare/delete-account",
+        "destination": "/apartmentcare/delete-account.html"
+      },
+      {
+        "source": "/mytransport",
+        "destination": "/mytransport/index.html"
+      },
+      {
+        "source": "/mytransport/privacy",
+        "destination": "/mytransport/privacy.html"
+      },
+      {
+        "source": "/mytransport/terms",
+        "destination": "/mytransport/terms.html"
+      },
+      {
+        "source": "/mytransport/refund",
+        "destination": "/mytransport/refund.html"
+      },
+      {
+        "source": "/mytransport/contact",
+        "destination": "/mytransport/contact.html"
+      },
+      {
+        "source": "/mytransport/delete-account",
+        "destination": "/mytransport/delete-account.html"
+      },
+      {
+        "source": "/tailoraccount",
+        "destination": "/tailoraccount/index.html"
+      },
+      {
+        "source": "/tailoraccount/privacy",
+        "destination": "/tailoraccount/privacy.html"
+      },
+      {
+        "source": "/tailoraccount/terms",
+        "destination": "/tailoraccount/terms.html"
+      },
+      {
+        "source": "/tailoraccount/refund",
+        "destination": "/tailoraccount/refund.html"
+      },
+      {
+        "source": "/tailoraccount/contact",
+        "destination": "/tailoraccount/contact.html"
+      },
+      {
+        "source": "/school-erp",
+        "destination": "/school-erp/index.html"
+      },
+      {
+        "source": "/swimmer-club",
+        "destination": "/swimmer-club/index.html"
+      }
     ],
     "headers": [
       {
         "source": "**/*.html",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
       },
       {
         "source": "**/*.@(js|css)",
-        "headers": [{ "key": "Cache-Control", "value": "public,max-age=3600" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public,max-age=3600"
+          }
+        ]
       },
       {
         "source": "content/**",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/tailorbook",
+        "destination": "/tailoraccount",
+        "type": 301
+      },
+      {
+        "source": "/tailorbook/:page",
+        "destination": "/tailoraccount/:page",
+        "type": 301
       }
     ]
   }
