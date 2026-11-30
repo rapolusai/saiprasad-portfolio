@@ -74,7 +74,7 @@
     },
     {
       "id": "tailorbook",
-      "name": "Tailor Book",
+      "name": "TailorAccount",
       "status": "In development",
       "category": "Tailor shop order book",
       "summary": "An offline Android app for tailor shops and boutiques: customer measurements, orders and delivery dates, advance and balance payments, monthly expenses and one-tap WhatsApp messages, in English and Telugu.",
