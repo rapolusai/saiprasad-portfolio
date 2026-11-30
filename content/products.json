@@ -37,7 +37,7 @@
     {
       "id": "apartmentcare",
       "name": "ApartmentCare",
-      "status": "In development",
+      "status": "Live",
       "category": "Apartment association management",
       "summary": "An Android app for apartment associations: maintenance billing, payment proofs verified by the Treasurer, expenses and reports, notices, complaints and bookings, with separate Admin, Treasurer and Resident logins.",
       "features": [
@@ -54,6 +54,10 @@
       ],
       "industry": "Residential communities",
       "links": [
+        {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.rapolus.apartmentpilotai"
+        },
         {
           "label": "Privacy",
           "href": "apartmentcare/privacy.html"
@@ -75,14 +79,14 @@
     {
       "id": "tailorbook",
       "name": "TailorAccount",
-      "status": "In development",
+      "status": "Live",
       "category": "Tailor shop order book",
-      "summary": "An offline Android app for tailor shops and boutiques: customer measurements, orders and delivery dates, advance and balance payments, monthly expenses and one-tap WhatsApp messages, in English and Telugu.",
+      "summary": "An offline Android app for tailor shops and boutiques: customer measurements, orders and delivery dates, design photos, advance and balance payments, PDF bills and one-tap WhatsApp messages. First 3 months free.",
       "features": [
-        "Android first",
+        "First 3 months free",
         "Works offline",
         "Measurements and orders",
-        "English and Telugu"
+        "English, Telugu and Hindi"
       ],
       "href": "tailoraccount/index.html",
       "logo": "assets/brand/tailoraccount-icon.svg",
@@ -92,6 +96,10 @@
       ],
       "industry": "Tailoring & boutiques",
       "links": [
+        {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.rapolus.tailorbook"
+        },
         {
           "label": "Privacy",
           "href": "tailoraccount/privacy.html"
