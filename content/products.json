@@ -84,8 +84,8 @@
         "Measurements and orders",
         "English and Telugu"
       ],
-      "href": "tailorbook/index.html",
-      "logo": "assets/brand/tailorbook-icon.svg",
+      "href": "tailoraccount/index.html",
+      "logo": "assets/brand/tailoraccount-icon.svg",
       "theme": "amber",
       "platforms": [
         "Android"
@@ -94,19 +94,19 @@
       "links": [
         {
           "label": "Privacy",
-          "href": "tailorbook/privacy.html"
+          "href": "tailoraccount/privacy.html"
         },
         {
           "label": "Terms",
-          "href": "tailorbook/terms.html"
+          "href": "tailoraccount/terms.html"
         },
         {
           "label": "Refunds",
-          "href": "tailorbook/refund.html"
+          "href": "tailoraccount/refund.html"
         },
         {
           "label": "Support",
-          "href": "tailorbook/contact.html"
+          "href": "tailoraccount/contact.html"
         }
       ]
     },
