@@ -7,7 +7,8 @@
       "**/node_modules/**",
       "README.md",
       "SECURITY.md",
-      "scripts/**"
+      "scripts/**",
+      "firestore.rules"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
@@ -105,6 +106,10 @@
         "destination": "/tailoraccount/contact.html"
       },
       {
+        "source": "/tailoraccount/admin",
+        "destination": "/tailoraccount/admin.html"
+      },
+      {
         "source": "/school-erp",
         "destination": "/school-erp/index.html"
       },
@@ -154,5 +159,8 @@
         "type": 301
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }
