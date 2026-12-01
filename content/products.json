@@ -121,11 +121,11 @@
     {
       "id": "mytransport",
       "name": "MyTransport",
-      "status": "In development",
+      "status": "Live",
       "category": "Vehicle business management",
       "summary": "An Android app for lorry, truck, tipper, tractor, bus, taxi and JCB owners: trips and bills, payments and dues, diesel and expenses, loans and EMIs, and vehicle papers with reminders, with profit for each vehicle. In English, Hindi and Telugu.",
       "features": [
-        "First 2 months free",
+        "Free trial in the app",
         "Trips, payments and dues",
         "Papers with reminders",
         "English, Hindi and Telugu"
@@ -138,6 +138,10 @@
       ],
       "industry": "Transport & vehicle owners",
       "links": [
+        {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.rapolus.transport"
+        },
         {
           "label": "Privacy",
           "href": "mytransport/privacy.html"
