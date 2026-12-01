@@ -21,6 +21,10 @@
       "industry": "Parking & venues",
       "links": [
         {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=ai.parkingpilot.app"
+        },
+        {
           "label": "Privacy",
           "href": "parkingpilotai/privacy.html"
         },
