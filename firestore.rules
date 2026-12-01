@@ -17,29 +17,29 @@ service cloud.firestore {
     }
 
     function validShop(d) {
-      return d.keys().hasOnly(['shopName', 'ownerName', 'city', 'phone', 'consentAt', 'introStart', 'freeEnd',
+      return d.keys().hasOnly(['shopName', 'ownerName', 'city', 'phone', 'email', 'consentAt', 'introStart', 'freeEnd',
                                'app', 'registeredAt', 'plan', 'appVersion', 'lastActive', 'month',
                                'ordersThisMonth', 'ordersTotal'])
         && d.shopName is string && d.shopName.size() <= 60
         && (!('ownerName' in d) || (d.ownerName is string && d.ownerName.size() <= 60))
         && (!('city' in d) || (d.city is string && d.city.size() <= 40))
+        && d.phone is string && d.phone.matches('^[+]91[6-9][0-9]{9}$')
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120))
         && d.introStart is int && d.introStart <= today() + 1
         && (!('plan' in d) || d.plan in ['free_period', 'pro_monthly', 'pro_yearly', 'expired'])
         && (!('ordersThisMonth' in d) || d.ordersThisMonth is int)
         && (!('ordersTotal' in d) || d.ordersTotal is int);
     }
 
-    // shops/{uid}: uid is the Firebase sign-in of the verified phone number.
+    // shops/{uid}: uid is the Firebase sign-in (Google account) of the shop owner.
     match /shops/{uid} {
       allow read: if isOwner() || (request.auth != null && request.auth.uid == uid);
       allow create: if request.auth != null && request.auth.uid == uid
-        && validShop(request.resource.data)
-        && request.resource.data.phone == request.auth.token.phone_number;
-      // The free-period start can only move earlier, never later; the phone can't change.
+        && validShop(request.resource.data);
+      // The free-period start can only move earlier, never later.
       allow update: if request.auth != null && request.auth.uid == uid
         && validShop(request.resource.data)
-        && request.resource.data.introStart <= resource.data.introStart
-        && request.resource.data.phone == resource.data.phone;
+        && request.resource.data.introStart <= resource.data.introStart;
       allow delete: if isOwner();
     }
 
