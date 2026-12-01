@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// TailorAccount shop registrations (app 1.5.0+). Only shop-level details are stored here;
+// tailors' customers, measurements, orders and payments never leave their phones.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The owner of Rapolus IT Services, signed in with Google on rapolu.in/tailoraccount/admin.
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'rapolusai@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function today() {
+      return request.time.toMillis() / 86400000;
+    }
+
+    function validShop(d) {
+      return d.keys().hasOnly(['shopName', 'ownerName', 'city', 'phone', 'email', 'consentAt', 'introStart', 'freeEnd',
+                               'app', 'registeredAt', 'plan', 'appVersion', 'lastActive', 'month',
+                               'ordersThisMonth', 'ordersTotal'])
+        && d.shopName is string && d.shopName.size() <= 60
+        && (!('ownerName' in d) || (d.ownerName is string && d.ownerName.size() <= 60))
+        && (!('city' in d) || (d.city is string && d.city.size() <= 40))
+        && d.phone is string && d.phone.matches('^[+]91[6-9][0-9]{9}$')
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120))
+        && d.introStart is int && d.introStart <= today() + 1
+        && (!('plan' in d) || d.plan in ['free_period', 'pro_monthly', 'pro_yearly', 'expired'])
+        && (!('ordersThisMonth' in d) || d.ordersThisMonth is int)
+        && (!('ordersTotal' in d) || d.ordersTotal is int);
+    }
+
+    // shops/{uid}: uid is the Firebase sign-in (Google account) of the shop owner.
+    match /shops/{uid} {
+      allow read: if isOwner() || (request.auth != null && request.auth.uid == uid);
+      allow create: if request.auth != null && request.auth.uid == uid
+        && validShop(request.resource.data);
+      // The free-period start can only move earlier, never later.
+      allow update: if request.auth != null && request.auth.uid == uid
+        && validShop(request.resource.data)
+        && request.resource.data.introStart <= resource.data.introStart;
+      allow delete: if isOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

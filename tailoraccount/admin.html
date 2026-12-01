@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shops — TailorAccount admin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/brand/tailoraccount-icon.svg">
+<style>
+  :root { --bg:#f6f4f1; --card:#fff; --ink:#1d1b1a; --muted:#6b6560; --line:#e7e1da; --accent:#e4572e; --green:#1f8a4c; --amber:#b7791f; --red:#c0392b; --blue:#2563eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 18px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:2; }
+  header img { width:32px; height:32px; }
+  header h1 { font-size:17px; margin:0; flex:1; }
+  header .who { color:var(--muted); font-size:13px; }
+  button, .btn { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:7px 12px; border-radius:9px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { padding:16px 18px 40px; max-width:1400px; margin:0 auto; }
+  .center { text-align:center; padding:60px 16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .stat b { display:block; font-size:26px; }
+  .stat span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .tools input, .tools select { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:9px; background:var(--card); }
+  .tools input { flex:1; min-width:200px; }
+  .wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:1050px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; background:#faf8f6; cursor:pointer; position:sticky; top:0; }
+  tr:last-child td { border-bottom:0; }
+  td a { color:var(--blue); text-decoration:none; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .free_period { background:#e8f5ee; color:var(--green); }
+  .pro_monthly, .pro_yearly { background:#e8efff; color:var(--blue); }
+  .expired { background:#fdecea; color:var(--red); }
+  .muted { color:var(--muted); }
+  .err { color:var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/brand/tailoraccount-icon.svg" alt="">
+  <h1>TailorAccount — registered shops</h1>
+  <span class="who" id="who"></span>
+  <button id="signout" hidden>Sign out</button>
+</header>
+<main>
+  <div id="gate" class="center">
+    <p>Owner only. Sign in with the Rapolus Google account to see registered shops.</p>
+    <button class="primary" id="signin">Sign in with Google</button>
+    <p id="gateMsg" class="err"></p>
+  </div>
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search shop, owner, phone, email or city">
+      <select id="plan">
+        <option value="">All plans</option>
+        <option value="free_period">Free period</option>
+        <option value="paid">Paid (Pro)</option>
+        <option value="pro_monthly">Pro monthly</option>
+        <option value="pro_yearly">Pro yearly</option>
+        <option value="expired">Expired</option>
+      </select>
+      <select id="active">
+        <option value="">Any activity</option>
+        <option value="month">Active this month</option>
+        <option value="inactive">Not active this month</option>
+      </select>
+      <button id="refresh">Refresh</button>
+      <button id="csv">Download CSV</button>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr>
+        <th data-k="shopName">Shop</th><th data-k="ownerName">Owner</th><th data-k="phone">Phone</th><th data-k="email">Email</th><th data-k="city">City</th>
+        <th data-k="planNow">Plan</th><th data-k="registeredAt">Registered</th><th data-k="freeEnd">Free until</th>
+        <th data-k="ordersThisMonth">Orders this month</th><th data-k="ordersTotal">Total orders</th>
+        <th data-k="lastActive">Last active</th><th data-k="appVersion">App</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="muted" id="count"></p>
+  </div>
+</main>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  // Public web config of the "Rapolus Admin" Firebase web app (not secret; access is controlled by Firestore rules).
+  const app = initializeApp({
+    apiKey: "AIzaSyCO6AA_cI7LwGYdeDPxA4pUQTr6X5ewbB4",
+    authDomain: "rapolu.firebaseapp.com",
+    projectId: "rapolu",
+    appId: "1:960887568219:web:c9d9e4e12f921bc5bb0c7e",
+    messagingSenderId: "960887568219",
+  });
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const OWNER = "rapolusai@gmail.com";
+  const $ = (id) => document.getElementById(id);
+  let shops = [];
+  let sortKey = "registeredAt", sortDir = -1;
+
+  const PLAN_LABEL = { free_period: "Free period", pro_monthly: "Pro monthly", pro_yearly: "Pro yearly", expired: "Expired" };
+  const todayDay = () => Math.floor(Date.now() / 86400000);
+  const dayToDate = (d) => (d == null ? null : new Date(d * 86400000));
+  const tsToDate = (t) => (t && t.toDate ? t.toDate() : null);
+  const fmt = (d) => (d ? d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—");
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const monthKey = () => { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0"); };
+
+  function normalise(id, d) {
+    const freeEnd = d.freeEnd ?? null;
+    let planNow = d.plan || "free_period";
+    if (planNow === "free_period" && freeEnd != null && todayDay() > freeEnd) planNow = "expired";
+    const last = tsToDate(d.lastActive);
+    const thisMonth = d.month === monthKey();
+    return {
+      id, shopName: d.shopName || "—", ownerName: d.ownerName || "—", phone: d.phone || "", email: d.email || "", city: d.city || "—",
+      planNow, registeredAt: tsToDate(d.registeredAt) || dayToDate(d.introStart), freeEnd: dayToDate(freeEnd),
+      ordersThisMonth: thisMonth ? (d.ordersThisMonth ?? 0) : 0, ordersTotal: d.ordersTotal ?? 0,
+      lastActive: last, activeThisMonth: !!last && last.getFullYear() === new Date().getFullYear() && last.getMonth() === new Date().getMonth(),
+      appVersion: d.appVersion || "—",
+    };
+  }
+
+  async function load() {
+    $("count").textContent = "Loading…";
+    const snap = await getDocs(collection(db, "shops"));
+    shops = snap.docs.map((s) => normalise(s.id, s.data()));
+    render();
+  }
+
+  function filtered() {
+    const q = $("q").value.trim().toLowerCase();
+    const plan = $("plan").value, act = $("active").value;
+    return shops.filter((s) => {
+      if (q && ![s.shopName, s.ownerName, s.phone, s.email, s.city].join(" ").toLowerCase().includes(q)) return false;
+      if (plan === "paid" ? !s.planNow.startsWith("pro_") : plan && s.planNow !== plan) return false;
+      if (act === "month" && !s.activeThisMonth) return false;
+      if (act === "inactive" && s.activeThisMonth) return false;
+      return true;
+    }).sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      const vx = x instanceof Date ? x.getTime() : (x ?? ""), vy = y instanceof Date ? y.getTime() : (y ?? "");
+      return (vx > vy ? 1 : vx < vy ? -1 : 0) * sortDir;
+    });
+  }
+
+  function render() {
+    const c = (f) => shops.filter(f).length;
+    const stats = [
+      ["Registered shops", shops.length],
+      ["In free period", c((s) => s.planNow === "free_period")],
+      ["Paid (Pro)", c((s) => s.planNow.startsWith("pro_"))],
+      ["Pro yearly", c((s) => s.planNow === "pro_yearly")],
+      ["Expired", c((s) => s.planNow === "expired")],
+      ["Active this month", c((s) => s.activeThisMonth)],
+    ];
+    $("stats").innerHTML = stats.map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+    const list = filtered();
+    $("rows").innerHTML = list.map((s) => {
+      const digits = s.phone.replace(/\D/g, "");
+      const phone = s.phone ? `<a href="tel:${esc(s.phone)}">${esc(s.phone)}</a> · <a href="https://wa.me/${digits}" target="_blank" rel="noopener">WhatsApp</a>` : "—";
+      return `<tr><td><b>${esc(s.shopName)}</b></td><td>${esc(s.ownerName)}</td><td>${phone}</td><td>${s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : "—"}</td><td>${esc(s.city)}</td>
+        <td><span class="pill ${s.planNow}">${PLAN_LABEL[s.planNow] || s.planNow}</span></td>
+        <td>${fmt(s.registeredAt)}</td><td>${s.planNow === "free_period" || s.planNow === "expired" ? fmt(s.freeEnd) : "—"}</td>
+        <td>${s.ordersThisMonth}</td><td>${s.ordersTotal}</td><td>${s.lastActive ? s.lastActive.toLocaleString("en-IN") : "—"}</td><td>${esc(s.appVersion)}</td></tr>`;
+    }).join("") || `<tr><td colspan="12" class="muted">No shops match.</td></tr>`;
+    $("count").textContent = `${list.length} of ${shops.length} shops`;
+  }
+
+  function csv() {
+    const head = ["Shop", "Owner", "Phone", "Email", "City", "Plan", "Registered", "Free until", "Orders this month", "Total orders", "Last active", "App version"];
+    const line = (a) => a.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
+    const iso = (d) => (d ? d.toISOString().slice(0, 10) : "");
+    const body = filtered().map((s) => line([s.shopName, s.ownerName, s.phone, s.email, s.city, PLAN_LABEL[s.planNow] || s.planNow,
+      iso(s.registeredAt), iso(s.freeEnd), s.ordersThisMonth, s.ordersTotal, s.lastActive ? s.lastActive.toISOString() : "", s.appVersion]));
+    const blob = new Blob(["﻿" + [line(head), ...body].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `tailoraccount-shops-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  $("signin").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => { $("gateMsg").textContent = e.message; });
+  $("signout").onclick = () => signOut(auth);
+  $("refresh").onclick = () => load().catch(showErr);
+  $("csv").onclick = csv;
+  ["q", "plan", "active"].forEach((id) => $(id).addEventListener("input", render));
+  document.querySelectorAll("th[data-k]").forEach((th) => th.onclick = () => {
+    const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; render();
+  });
+  function showErr(e) { $("count").textContent = "Couldn't load shops: " + (e && e.message ? e.message : e); }
+
+  onAuthStateChanged(auth, (user) => {
+    const ok = user && user.email === OWNER && user.emailVerified;
+    $("who").textContent = user ? user.email : "";
+    $("signout").hidden = !user;
+    $("gate").hidden = !!ok;
+    $("app").hidden = !ok;
+    if (user && !ok) $("gateMsg").textContent = "This account isn't allowed. Sign in with the Rapolus owner account.";
+    if (ok) load().catch(showErr);
+  });
+</script>
+</body>
+</html>
