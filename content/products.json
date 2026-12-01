@@ -119,6 +119,44 @@
       ]
     },
     {
+      "id": "mytransport",
+      "name": "MyTransport",
+      "status": "In development",
+      "category": "Vehicle business management",
+      "summary": "An Android app for lorry, truck, tipper, tractor, bus, taxi and JCB owners: trips and bills, payments and dues, diesel and expenses, loans and EMIs, and vehicle papers with reminders, with profit for each vehicle. In English, Hindi and Telugu.",
+      "features": [
+        "First 2 months free",
+        "Trips, payments and dues",
+        "Papers with reminders",
+        "English, Hindi and Telugu"
+      ],
+      "href": "mytransport/index.html",
+      "logo": "assets/brand/mytransport-icon.png",
+      "theme": "green",
+      "platforms": [
+        "Android"
+      ],
+      "industry": "Transport & vehicle owners",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "mytransport/privacy.html"
+        },
+        {
+          "label": "Terms",
+          "href": "mytransport/terms.html"
+        },
+        {
+          "label": "Delete data",
+          "href": "mytransport/delete-account.html"
+        },
+        {
+          "label": "Support",
+          "href": "mytransport/contact.html"
+        }
+      ]
+    },
+    {
       "id": "school-erp",
       "name": "School ERP",
       "status": "In development",
