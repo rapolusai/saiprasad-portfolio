@@ -21,6 +21,10 @@
       "industry": "Parking & venues",
       "links": [
         {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=ai.parkingpilot.app"
+        },
+        {
           "label": "Privacy",
           "href": "parkingpilotai/privacy.html"
         },
@@ -37,7 +41,7 @@
     {
       "id": "apartmentcare",
       "name": "ApartmentCare",
-      "status": "In development",
+      "status": "Live",
       "category": "Apartment association management",
       "summary": "An Android app for apartment associations: maintenance billing, payment proofs verified by the Treasurer, expenses and reports, notices, complaints and bookings, with separate Admin, Treasurer and Resident logins.",
       "features": [
@@ -54,6 +58,10 @@
       ],
       "industry": "Residential communities",
       "links": [
+        {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.rapolus.apartmentpilotai"
+        },
         {
           "label": "Privacy",
           "href": "apartmentcare/privacy.html"
@@ -73,23 +81,129 @@
       ]
     },
     {
-      "id": "school-erp",
-      "name": "School ERP",
-      "status": "In development",
-      "category": "School management platform",
-      "industry": "Education",
-      "summary": "A web platform for schools to run admissions, student records, attendance, fees, and parent communication from one place, designed for desktop, tablet, and mobile.",
+      "id": "tailorbook",
+      "name": "TailorAccount",
+      "status": "Live",
+      "category": "Tailor shop order book",
+      "summary": "An offline Android app for tailor shops and boutiques: customer measurements, orders and delivery dates, design photos, advance and balance payments, PDF bills and one-tap WhatsApp messages. First 3 months free.",
       "features": [
-        "Web, tablet & mobile",
-        "Admissions and records",
-        "Attendance and fees",
-        "Parent communication"
+        "First 3 months free",
+        "Works offline",
+        "Measurements and orders",
+        "English, Telugu and Hindi"
+      ],
+      "href": "tailoraccount/index.html",
+      "logo": "assets/brand/tailoraccount-icon.svg",
+      "theme": "amber",
+      "platforms": [
+        "Android"
+      ],
+      "industry": "Tailoring & boutiques",
+      "links": [
+        {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.rapolus.tailorbook"
+        },
+        {
+          "label": "Privacy",
+          "href": "tailoraccount/privacy.html"
+        },
+        {
+          "label": "Terms",
+          "href": "tailoraccount/terms.html"
+        },
+        {
+          "label": "Refunds",
+          "href": "tailoraccount/refund.html"
+        },
+        {
+          "label": "Support",
+          "href": "tailoraccount/contact.html"
+        }
+      ]
+    },
+    {
+      "id": "mytransport",
+      "name": "MyTransport",
+      "status": "Live",
+      "category": "Vehicle business management",
+      "summary": "An Android app for lorry, truck, tipper, tractor, bus, taxi and JCB owners: trips and bills, payments and dues, diesel and expenses, loans and EMIs, and vehicle papers with reminders, with profit for each vehicle. In English, Hindi and Telugu.",
+      "features": [
+        "Free trial in the app",
+        "Trips, payments and dues",
+        "Papers with reminders",
+        "English, Hindi and Telugu"
+      ],
+      "href": "mytransport/index.html",
+      "logo": "assets/brand/mytransport-icon.png",
+      "theme": "green",
+      "platforms": [
+        "Android"
+      ],
+      "industry": "Transport & vehicle owners",
+      "links": [
+        {
+          "label": "Get it on Google Play",
+          "href": "https://play.google.com/store/apps/details?id=com.rapolus.transport"
+        },
+        {
+          "label": "Privacy",
+          "href": "mytransport/privacy.html"
+        },
+        {
+          "label": "Terms",
+          "href": "mytransport/terms.html"
+        },
+        {
+          "label": "Delete data",
+          "href": "mytransport/delete-account.html"
+        },
+        {
+          "label": "Support",
+          "href": "mytransport/contact.html"
+        }
+      ]
+    },
+    {
+      "id": "school-erp",
+      "name": "Rapolus School Cloud",
+      "status": "Live",
+      "category": "School management app",
+      "industry": "Education",
+      "summary": "A web app for schools: admissions and students, attendance, timetable and homework, exams and report cards, fees paid straight to the school, a parent and student app, transport, library, staff and payroll, with reports. 14-day free trial.",
+      "features": [
+        "14-day free trial",
+        "Every module in one plan",
+        "Parent and student app",
+        "English, Hindi and Telugu"
       ],
       "platforms": [
         "Web"
       ],
       "theme": "violet",
-      "href": "school-erp/index.html"
+      "href": "school-erp/index.html",
+      "links": [
+        {
+          "label": "Start free trial",
+          "href": "https://school.rapolu.in/signup"
+        },
+        {
+          "label": "Privacy",
+          "href": "school-erp/privacy.html"
+        },
+        {
+          "label": "Terms",
+          "href": "school-erp/terms.html"
+        },
+        {
+          "label": "Refunds",
+          "href": "school-erp/refund.html"
+        },
+        {
+          "label": "Support",
+          "href": "school-erp/contact.html"
+        }
+      ]
     },
     {
       "id": "swimmer-club",
