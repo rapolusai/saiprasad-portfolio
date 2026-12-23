@@ -116,6 +116,22 @@
       {
         "source": "/swimmer-club",
         "destination": "/swimmer-club/index.html"
+      },
+      {
+        "source": "/school-erp/privacy",
+        "destination": "/school-erp/privacy.html"
+      },
+      {
+        "source": "/school-erp/terms",
+        "destination": "/school-erp/terms.html"
+      },
+      {
+        "source": "/school-erp/refund",
+        "destination": "/school-erp/refund.html"
+      },
+      {
+        "source": "/school-erp/contact",
+        "destination": "/school-erp/contact.html"
       }
     ],
     "headers": [
